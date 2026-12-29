@@ -28,3 +28,10 @@ g++ -std=c++17 main.cpp -o snake
 - Keeping the board state as a list of positions and a `printBoard` function that asks "is this cell the head, the body or the food?".
 - Collision checks: the walls first, then the body (the tail cell is free when the snake is not growing).
 - Placing the food on a random free cell, and handling the case where there is no free cell left.
+
+## Interview question
+
+**How do you stop the snake from turning straight back into itself?**
+
+Compare the requested move with the direction of the head and the cell behind it: if the new direction is the exact opposite of the current one, refuse the move and keep the old direction. Without that check the snake reverses into its own neck and the game ends on a legal-looking key press.
+
